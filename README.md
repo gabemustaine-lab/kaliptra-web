@@ -16,3 +16,9 @@ Descomprime y abre `index.html` en Chrome, Edge o Firefox. También funciona con
 Los seis modelos se muestran **En venta** como tipo de operación, no como confirmación de inventario. Con tope de precio se muestran solo los modelos con precio publicado que cumplan el filtro. Singapur conserva el precio del borrador; los demás quedan a consultar. Se usa el metraje de referencia de los modelos, sin copiar la hoja comercial privada. Esta versión lleva ocho fotos recuperadas de Singapur (el borrador de Canva muestra once) y las galerías preparadas de los otros cinco modelos. La marca se reproduce como texto y monograma; se puede sustituir por el archivo de logotipo definitivo.
 
 La carpeta no contiene documentos internos ni claves.
+
+## Formulario de contacto
+
+Cada ficha usa su propiedad del catálogo. La función de Vercel vuelve a resolver el nombre por ID desde el catálogo antes de insertar. El registro conserva el nombre de ese momento aunque se retire la ficha. No hay endpoint de lectura ni claves en el navegador.
+
+Para probar en Vercel, configurar solo en Preview `KALIPTRA_SUPABASE_URL` y `KALIPTRA_SUPABASE_SECRET_KEY` (clave secreta del proyecto **kaliptra-leads**, nunca en el repositorio); aplicar `supabase/permisos-contacto.sql` solo en ese proyecto. El sitio público no se actualiza en este paso. Antes de habilitar producción, revisar aviso de privacidad y límites antispam.

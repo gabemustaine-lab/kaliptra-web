@@ -6,7 +6,7 @@
 <title>Kaliptra | Casas para vivir mejor</title>
 <meta name="description" content="Explora casas y departamentos en venta en InterCity Urban Corridor, El Marqués, Querétaro.">
 <link rel="stylesheet" href="styles.css">
-<script defer src="catalogo.js"></script><script defer src="app.js"></script>
+<script defer src="catalogo.js"></script><script defer src="app.js"></script><script defer src="contacto.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#propiedades">Ir al catálogo</a>
@@ -34,7 +34,27 @@
 <dialog id="detail" aria-labelledby="detail-title"><div class="modal">
 <button id="close" class="close" type="button" aria-label="Cerrar ficha" autofocus>×</button>
 <div class="gallery"><div class="photo"><img id="photo" alt=""><button id="prev" type="button" aria-label="Fotografía anterior">‹</button><button id="next" type="button" aria-label="Fotografía siguiente">›</button></div><div id="thumbs" class="thumbs" aria-label="Fotografías de la propiedad"></div><p id="photo-count" aria-live="polite"></p></div>
-<div class="details"><p class="eyebrow">En venta</p><h2 id="detail-title"></h2><p id="detail-location"></p><p id="detail-price"></p><p id="description"></p><h3>Ficha técnica</h3><dl id="facts"></dl></div>
+<div class="details"><p class="eyebrow">En venta</p><h2 id="detail-title"></h2><p id="detail-location"></p><p id="detail-price"></p><p id="description"></p><h3>Ficha técnica</h3><dl id="facts"></dl>
+<details id="property-contact">
+  <summary class="primary">Me interesa esta propiedad <span aria-hidden="true">↗</span></summary>
+  <form id="contact-form">
+    <fieldset>
+      <legend>Solicita información</legend>
+      <label for="contact-property">Propiedad de interés</label>
+      <input id="contact-property" readonly>
+      <label for="contact-name">Nombre</label>
+      <input id="contact-name" name="nombre" autocomplete="name" required maxlength="100">
+      <label for="contact-phone">Teléfono</label>
+      <input id="contact-phone" name="telefono" type="tel" autocomplete="tel" required maxlength="32">
+      <label for="contact-email">Correo</label>
+      <input id="contact-email" name="correo" type="email" autocomplete="email" required maxlength="254">
+      <div hidden><label for="contact-website">Sitio web</label><input id="contact-website" name="website" autocomplete="off" tabindex="-1"></div>
+      <p class="contact-note">Usaremos estos datos para responder a tu solicitud sobre esta propiedad.</p>
+      <button id="contact-submit" class="primary" type="submit">Enviar solicitud</button>
+    </fieldset>
+    <p id="contact-status" role="status" aria-live="polite" tabindex="-1"></p>
+  </form>
+</details></div>
 </div></dialog>
 <noscript>Activa JavaScript para consultar las fichas y sus galerías.</noscript>
 </body></html>

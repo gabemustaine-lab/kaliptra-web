@@ -9,3 +9,6 @@ const KALIPTRA = {
     { id:"sao-paulo", name:"Casa São Paulo", type:"Casa", area:110, beds:3, baths:2.5, price:null, note:"Modelo con tres recámaras, dos baños completos y un medio baño.", photos:["06034","05913","05922","05958","05951","05953","05964"] },
   ],
 };
+
+// La función de contacto usa este mismo catálogo; no mantiene otra lista de propiedades.
+if (typeof module !== "undefined" && module.exports) module.exports = KALIPTRA;

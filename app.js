@@ -64,7 +64,7 @@ function open(p, button) {
     const img = element("img");img.src=photoURL(n);img.alt=""; thumb.append(img);
     thumb.addEventListener("click", () => setPhoto(index));return thumb;
   }));
-  setPhoto(0); detail.showModal();
+  setPhoto(0); detail.dispatchEvent(new CustomEvent("kaliptra:property", { detail: p })); detail.showModal();
 }
 form.addEventListener("input", display);
 form.addEventListener("submit", (event) => event.preventDefault());
