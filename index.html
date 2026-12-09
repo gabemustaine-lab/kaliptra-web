@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaliptra | Casas para vivir mejor</title>
+<meta name="description" content="Explora casas y departamentos en venta en InterCity Urban Corridor, El Marqués, Querétaro.">
+<link rel="stylesheet" href="styles.css">
+<script defer src="catalogo.js"></script><script defer src="app.js"></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#propiedades">Ir al catálogo</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#inicio" aria-label="Kaliptra, ir al inicio"><span class="brand-icon" aria-hidden="true">K</span><span>KALIPTRA<small>ESPACIOS EN MOVIMIENTO</small></span></a>
+<nav aria-label="Navegación principal"><a href="#propiedades" data-mode="">Propiedades</a><a href="#propiedades" data-mode="venta">Casas en venta</a><a href="#propiedades" data-mode="renta">Casas en renta</a></nav>
+<span class="nav-note">Tu próximo hogar empieza aquí</span>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-inner">
+<div><p class="eyebrow">Bienvenido a Kaliptra</p><h1 id="hero-title">Encuentra un lugar para <span>llamar hogar.</span></h1><p class="intro">Explora una selección de casas y departamentos en Querétaro. Descubre los espacios, compara sus características e imagina tu siguiente capítulo.</p><a class="primary" href="#propiedades">Explorar propiedades <span aria-hidden="true">↗</span></a></div>
+<figure><img src="assets/portada.jpg" alt="Casa contemporánea, imagen de referencia" width="1500" height="1000" fetchpriority="high"><figcaption><span aria-hidden="true">✧</span><div><strong>Espacios para descubrir</strong><small>Conoce las propiedades de Kaliptra</small></div></figcaption></figure>
+</div></section>
+<section id="propiedades" class="catalog wrap" aria-labelledby="catalog-title">
+<p class="eyebrow">Nuestro catálogo</p><div class="section-head"><h2 id="catalog-title">Propiedades destacadas</h2><p>Encuentra el espacio que se adapta a ti.</p></div>
+<form class="filters" id="filters" role="search">
+<label>Buscar propiedad<input id="search" name="query" type="search" placeholder="Nombre, zona o característica"></label>
+<label>Operación<select id="operation" name="operation"><option value="">Venta y renta</option><option value="venta">En venta</option><option value="renta">En renta</option></select></label>
+<label>Ubicación<select name="location"><option value="">Todas las ubicaciones</option><option value="intercity">InterCity · El Marqués</option></select></label>
+<label>Precio máximo<select name="budget"><option value="">Sin límite</option><option value="20000">Hasta $20,000</option><option value="35000">Hasta $35,000</option><option value="3000000">Hasta $3,000,000</option><option value="6000000">Hasta $6,000,000</option></select></label>
+</form>
+<div class="results"><p id="count" aria-live="polite"></p><button id="reset" type="button">Limpiar filtros</button></div><div id="grid" class="grid"></div><p id="empty" hidden>No encontramos propiedades con esos filtros.</p>
+</section></main>
+<footer><div class="wrap foot"><a class="brand" href="#inicio" aria-label="Kaliptra, volver al inicio"><span class="brand-icon" aria-hidden="true">K</span><span>KALIPTRA<small>ESPACIOS EN MOVIMIENTO</small></span></a><div><p>Las fotografías muestran los modelos. Las medidas son de referencia. La imagen de portada es ilustrativa.</p><p>Contacto: <a href="tel:+524425854006">442 585 4006</a> · <a href="tel:+525523258817">552 325 8817</a> · <a href="tel:+524427477772">442 747 7772</a></p></div></div></footer>
+<dialog id="detail" aria-labelledby="detail-title"><div class="modal">
+<button id="close" class="close" type="button" aria-label="Cerrar ficha" autofocus>×</button>
+<div class="gallery"><div class="photo"><img id="photo" alt=""><button id="prev" type="button" aria-label="Fotografía anterior">‹</button><button id="next" type="button" aria-label="Fotografía siguiente">›</button></div><div id="thumbs" class="thumbs" aria-label="Fotografías de la propiedad"></div><p id="photo-count" aria-live="polite"></p></div>
+<div class="details"><p class="eyebrow">En venta</p><h2 id="detail-title"></h2><p id="detail-location"></p><p id="detail-price"></p><p id="description"></p><h3>Ficha técnica</h3><dl id="facts"></dl></div>
+</div></dialog>
+<noscript>Activa JavaScript para consultar las fichas y sus galerías.</noscript>
+</body></html>
