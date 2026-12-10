@@ -16,3 +16,8 @@ dialog{padding:0;border:0;border-radius:6px;width:min(1050px,calc(100% - 32px));
   @keyframes kaliptra-detail-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
   @keyframes kaliptra-backdrop-in{from{opacity:0}to{opacity:1}}
 }
+
+/* Native horizontal scrolling keeps vertical gestures available in the ficha. */
+.photo-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.photo-track::-webkit-scrollbar{display:none}
+.photo-track img{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}

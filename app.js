@@ -12,7 +12,8 @@ const element = (tag, className, content) => {
   if (content !== undefined) el.textContent = content;
   return el;
 };
-let shown, current = 0, opener;
+const photoTrack = byId("photo-track");
+let shown, current = 0, opener, trackWidth = 0;
 function display() {
   const { query, operation, location, budget } = Object.fromEntries(new FormData(form));
   const words = normalize(query).trim().split(/\s+/);
@@ -46,14 +47,29 @@ function display() {
     else link.removeAttribute("aria-current");
   });
 }
-function setPhoto(index) {
-  current = (index + shown.photos.length) % shown.photos.length;
-  const photo = byId("photo");
-  photo.src = photoURL(shown.photos[current]);
-  photo.alt = current === 0 ? `Fachada de ${shown.name}` : `Interior de ${shown.name}, foto ${current + 1}`;
+function updatePhoto(index) {
+  current = index;
   byId("photo-count").textContent = `Foto ${current + 1} de ${shown.photos.length}`;
-  [...byId("thumbs").children].forEach((thumb,i) => thumb.setAttribute("aria-pressed",String(i===current)));
+  [...byId("thumbs").children].forEach((thumb, i) => thumb.setAttribute("aria-pressed", String(i === current)));
 }
+function setPhoto(index) {
+  const count = shown.photos.length;
+  const next = (index + count) % count;
+  photoTrack.scrollLeft = next * photoTrack.clientWidth;
+  updatePhoto(next);
+}
+// Keep the existing photo counter and thumbnails in sync with touch scrolling.
+photoTrack.addEventListener("scroll", () => {
+  const width = photoTrack.clientWidth;
+  if (!width || !detail.open) return;
+  const index = Math.max(0, Math.min(shown.photos.length - 1, Math.round(photoTrack.scrollLeft / width)));
+  if (index !== current) updatePhoto(index);
+}, { passive: true });
+new ResizeObserver(() => {
+  const width = photoTrack.clientWidth;
+  if (detail.open && width && width !== trackWidth) setPhoto(current);
+  trackWidth = width;
+}).observe(photoTrack);
 function open(p, button) {
   shown = p; opener = button;
   byId("detail-title").textContent = p.name; byId("detail-location").textContent = place;
@@ -61,13 +77,24 @@ function open(p, button) {
   byId("facts").replaceChildren(...[["Tipo",p.type],["Superficie",`${p.area} m² de referencia`],["Recámaras",p.beds],["Baños",baths(p.baths)]].map(([key,value]) => {
     const group = element("div"); group.append(element("dt","",key),element("dd","",value));return group;
   }));
+  photoTrack.replaceChildren(...p.photos.map((n, index) => {
+    const img = element("img");
+    img.src = photoURL(n);
+    img.alt = index === 0 ? `Fachada de ${p.name}` : `Interior de ${p.name}, foto ${index + 1}`;
+    img.loading = index === 0 ? "eager" : "lazy";
+    img.draggable = false;
+    return img;
+  }));
   byId("thumbs").replaceChildren(...p.photos.map((n,index) => {
     const thumb = element("button"); thumb.type="button";
     thumb.setAttribute("aria-label",`Ver foto ${index + 1}`);
     const img = element("img");img.src=photoURL(n);img.alt=""; thumb.append(img);
     thumb.addEventListener("click", () => setPhoto(index));return thumb;
   }));
-  setPhoto(0); detail.dispatchEvent(new CustomEvent("kaliptra:property", { detail: p })); detail.showModal();
+  detail.dispatchEvent(new CustomEvent("kaliptra:property", { detail: p }));
+  detail.showModal();
+  detail.scrollTop = 0;
+  setPhoto(0);
 }
 form.addEventListener("input", display);
 form.addEventListener("submit", (event) => event.preventDefault());
@@ -80,6 +107,7 @@ byId("next").addEventListener("click",() => setPhoto(current+1));
 byId("close").addEventListener("click",() => detail.close());
 detail.addEventListener("close", () => opener?.focus());
 detail.addEventListener("keydown",(ev) => {
+  if (ev.target.closest("#property-contact")) return;
   if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
     ev.preventDefault();setPhoto(current + (ev.key === "ArrowRight" ? 1 : -1));
   }

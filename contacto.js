@@ -24,6 +24,13 @@
     show("");
   };
   dialog.addEventListener("kaliptra:property", (event) => resetUI(event.detail));
+  section.addEventListener("toggle", () => {
+    if (!section.open || !dialog.open) return;
+    form.focus({ preventScroll: true });
+    const top = dialog.scrollTop + form.getBoundingClientRect().top - dialog.getBoundingClientRect().top - 16;
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    dialog.scrollTo({ top, behavior });
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (pending || !selection || !form.reportValidity()) return;
