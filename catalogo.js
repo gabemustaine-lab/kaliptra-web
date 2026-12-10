@@ -1,5 +1,5 @@
 const KALIPTRA = {
-  location: "InterCity Urban Corridor, El Marqués, Querétaro",
+  location: "InterCity Urban Corredor, El Marqués, Querétaro",
   properties: [
     { id:"singapur", name:"Casa Singapur", type:"Casa", area:150, beds:3, baths:3.5, price:2905550, note:"Una recámara en planta baja y terraza en planta alta.", photos:["06033","05974","05978","05996","06003","06009","06014","06032"] },
     { id:"loft-studio", name:"Loft Studio", type:"Departamento", area:69, beds:2, baths:2, price:null, note:"Departamento de dos recámaras con un estudio independiente.", photos:["05797","05800","05799","05804","05809","05806","05810"] },

@@ -30,10 +30,13 @@ function display() {
     const body = element("div","card-body");
     const facts = element("div","features");
     facts.append(element("span","", `${p.beds} rec.`),element("span","",baths(p.baths)),element("span","",`${p.area} m² ref.`));
-    const button = element("button","", "Ver ficha ↗"); button.type = "button";
-    button.setAttribute("aria-label",`Ver ficha de ${p.name}`);
+    const heading = element("h3");
+    const button = element("button", "card-open", p.name); button.type = "button";
+    button.setAttribute("aria-label", `Abrir ficha de ${p.name}`);
+    button.setAttribute("aria-haspopup", "dialog");
     button.addEventListener("click", () => open(p, button));
-    body.append(element("p","location",place),element("h3","",p.name),element("p","price",money(p.price)),facts,button);
+    heading.append(button);
+    body.append(element("p","location",place),heading,element("p","price",money(p.price)),facts);
     card.append(cover,body); return card;
   }));
   byId("count").textContent = hits.length === 1 ? "1 propiedad encontrada" : `${hits.length} propiedades encontradas`;
