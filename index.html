@@ -6,7 +6,7 @@
 <title>Kaliptra | Casas para vivir mejor</title>
 <meta name="description" content="Explora casas y departamentos en venta en InterCity Urban Corredor, El Marqués, Querétaro.">
 <link rel="stylesheet" href="styles.css">
-<script defer src="catalogo.js"></script><script defer src="app.js"></script><script defer src="contacto.js"></script>
+<script defer src="catalogo.js"></script><script defer src="app.js"></script><script defer src="contacto.js"></script><script defer src="visitas.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#propiedades">Ir al catálogo</a>
@@ -59,10 +59,21 @@
     <h3 id="next-step-title">¿Cómo quieres continuar?</h3>
     <div class="contact-options">
       <a id="visit-link" class="primary" hidden>Agendar visita</a>
+      <button id="visit-preview-open" class="primary" type="button" aria-controls="visit-preview-panel" aria-expanded="false" hidden>Agendar visita</button>
       <span id="visit-unavailable" class="contact-unavailable" hidden>Agendar visita <small>No disponible por ahora</small></span>
       <a id="whatsapp-link" class="primary" hidden>Resolver dudas por WhatsApp</a>
       <span id="whatsapp-unavailable" class="contact-unavailable" hidden>Resolver dudas por WhatsApp <small>No disponible por ahora</small></span>
     </div>
+    <form id="visit-preview-panel" class="visit-panel" hidden>
+      <h3>Elige el día y la hora</h3>
+      <p>Prueba privada. La visita dura 40 min (hora de Querétaro). No se enviarán correos ni mensajes.</p>
+      <div class="visit-fields">
+        <label>Día<input type="date" id="visit-preview-day" required></label>
+        <label>Hora<select id="visit-preview-hour" required disabled></select></label>
+      </div>
+      <button id="visit-preview-submit" type="submit" class="primary" disabled>Confirmar visita de prueba</button>
+      <p id="visit-preview-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </details></div>
 </div></dialog>

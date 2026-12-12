@@ -18,17 +18,18 @@
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     dialog.scrollTo({ top, behavior });
   };
-  const showOptions = ({ visit, whatsapp }) => {
+  const showOptions = ({ visit, whatsapp, visitPreview }) => {
+    document.getElementById("visit-preview-open").hidden = !visitPreview;
     for (const [id, url] of [["visit", visit], ["whatsapp", whatsapp]]) {
       const link = document.getElementById(id + "-link");
       if (url) link.href = url;
       else link.removeAttribute("href");
       link.hidden = !url;
-      document.getElementById(id + "-unavailable").hidden = Boolean(url);
+      document.getElementById(id + "-unavailable").hidden = Boolean(url || (id === "visit" && visitPreview));
     }
     form.hidden = true;
     options.hidden = false;
-    show("Gracias. Ya recibimos tu solicitud.");
+    show(visitPreview ? "Solicitud de prueba recibida. No se guardó como prospecto real." : "Gracias. Ya recibimos tu solicitud.");
   };
   const resetUI = (p) => {
     selection = p.id;

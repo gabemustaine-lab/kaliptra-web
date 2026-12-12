@@ -1,5 +1,6 @@
 "use strict";
 const { properties } = require("../catalogo.js");
+const { config } = require("../lib/visit-preview");
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const clean = (v) => typeof v === "string" ? v.trim() : "";
@@ -50,6 +51,14 @@ module.exports = async function contacto(req, res) {
   if (body && typeof body.website === "string" && body.website.trim()) return res.status(400).json({ ok: false });
   const row = parse(body);
   if (!row) return res.status(400).json({ ok: false });
+
+  if (config()) {
+    // Preview uses fictitious submissions. Never pollute the live prospect list.
+    return res.status(201).json({ ok: true, preview: true,
+      actions: { ...nextActions(row.propiedad_nombre), visit: null, visitPreview: true } });
+  }
+
+  if (process.env.VERCEL_ENV === "preview") return res.status(503).json({ ok:false });
 
   const url = process.env.KALIPTRA_SUPABASE_URL;
   const key = process.env.KALIPTRA_SUPABASE_SECRET_KEY;

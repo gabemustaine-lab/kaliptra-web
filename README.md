@@ -33,3 +33,12 @@ Solo tras guardar una solicitud, el formulario ofrece «Agendar visita» y «Res
 - `KALIPTRA_WHATSAPP_NUMBER`: número oficial de Kaliptra con prefijo de país, solo dígitos.
 
 Sin configuración, se muestra qué opción no está disponible; el registro sigue funcionando. WhatsApp se abre con un borrador que el visitante envía; esta fase no envía mensajes automáticamente ni crea citas por sí sola. No requiere una migración de Supabase.
+
+## Visitas: prueba privada en Vercel Preview
+
+Al enviar el formulario con datos ficticios aparece **Agendar visita**. Preview no guarda esos datos en la tabla de prospectos ni envía correos o WhatsApp. La cita de prueba queda en el calendario privado **Visitas Kaliptra** como «PRUEBA · Visita Kaliptra · …». La agenda real para visitantes no se habilita con esta versión.
+
+- Vercel Preview: configurar `KALIPTRA_GOOGLE_CLIENT_ID`, `KALIPTRA_GOOGLE_CLIENT_SECRET`, `KALIPTRA_GOOGLE_REFRESH_TOKEN`, `KALIPTRA_GOOGLE_CALENDAR_ID`, además de las variables de Supabase ya descritas. Mantener la protección de Deployment en Preview.
+- Aplicar `supabase/visitas-preview.sql` solo en `kaliptra-leads`. La tabla de prueba no contiene datos de contacto ni modifica el formulario público. Previene empalmes entre propiedades. Un evento «Ocupado» en el calendario también bloquea el horario.
+- Para limpiar una cita de prueba, eliminar el evento «PRUEBA» de Google Calendar y luego eliminar la fila de ese folio de `kaliptra_visitas_preview`. No eliminar citas ni registros de producción.
+- Pruebas automatizadas: `node --test tests/*.cjs`.
