@@ -42,3 +42,9 @@ Al enviar el formulario con datos ficticios aparece **Agendar visita**. Preview 
 - Aplicar `supabase/visitas-preview.sql` solo en `kaliptra-leads`. La tabla de prueba no contiene datos de contacto ni modifica el formulario público. Previene empalmes entre propiedades. Un evento «Ocupado» en el calendario también bloquea el horario.
 - Para limpiar una cita de prueba, eliminar el evento «PRUEBA» de Google Calendar y luego eliminar la fila de ese folio de `kaliptra_visitas_preview`. No eliminar citas ni registros de producción.
 - Pruebas automatizadas: `node --test tests/*.cjs`.
+
+### Volver de WhatsApp a la agenda (Preview)
+
+Aplicar `supabase/prospectos-preview.sql` solo en `kaliptra-leads`. El entorno Preview necesita `KALIPTRA_PREVIEW_GESTOR_KEY` (única, aleatoria, de 32 a 128 caracteres ASCII sin espacios) y la clave de firma `KALIPTRA_PREVIEW_INVITE_KEY` ya configurada. No hacer público el gestor ni colocar claves en el repositorio. El formulario guarda únicamente la referencia ficticia y la propiedad en la tabla de pruebas; no guarda datos de contacto reales.
+
+El asesor abre `/gestor-visitas.html`, introduce su clave, busca la referencia que aparece en el borrador de WhatsApp y copia el enlace. El enlace caduca a las 48 horas; cada prospecto puede confirmar una sola cita de prueba aunque se genere otro enlace. La web no envía WhatsApp automáticamente ni correos para este recorrido de Preview.

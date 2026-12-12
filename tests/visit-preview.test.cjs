@@ -7,7 +7,7 @@ const first="10000000-0000-4000-a000-000000000000";
 const other="20000000-0000-4000-a000-000000000000";
 const creds={calendarId:"kaliptra@group.calendar.google.com",clientId:"sample",clientSecret:"sample2",refreshToken:"sample3",dbKey:"sb_secret_fake"};
 const attempt={day,start,folio:first,propiedad_id:"singapur"};
-function fixture({block=false, loseResponse=false, invite=null}={}) {
+function fixture({block=false, loseResponse=false, invite=null, returnLinks=null}={}) {
   const claims=new Map(), events=new Map();
   let inserts=0;
   const json=(status, data)=>Response.json(data,{status});
@@ -42,7 +42,7 @@ function fixture({block=false, loseResponse=false, invite=null}={}) {
     const event=events.get(a.pathname.split("/").at(-1));
     return json(event?200:404,event??{});
   };
-  return {setup:makeService({...creds,invite},fetcher),claims,events,inserts:()=>inserts};
+  return {setup:makeService({...creds,invite,returnLinks},fetcher),claims,events,inserts:()=>inserts};
 }
 test("only Preview can use the calendar settings; starts tomorrow in Querétaro",()=>{
   assert.equal(config({VERCEL_ENV:"production"}),null);
@@ -95,4 +95,37 @@ test("only one invitation is sent and retry verifies the existing guest",async()
   assert.equal((await f.setup.reserve({...attempt,inviteProof:proof},now)).status,200);
   assert.equal((await f.setup.reserve({...attempt,start:day+"T17:00:00.000Z",inviteProof:proof},now)).status,410);
   assert.equal(f.inserts(),1);
+});
+test("links back from WhatsApp expire and can't be moved to another property or used twice",async()=>{
+  const {sign,read,isOperator}=require("../lib/preview-return");
+  const returnLinks={key:"a".repeat(64),admin:"b".repeat(40)};
+  const token=sign(returnLinks,{id:first,propiedad_id:"singapur"},now);
+  const another=sign(returnLinks,{id:first,propiedad_id:"singapur"},now+60_000);
+  assert.equal(isOperator(returnLinks,returnLinks.admin),true);
+  assert.equal(isOperator(returnLinks,"c".repeat(40)),false);
+  assert.equal(read(returnLinks,token,"sydney",now),null);
+  assert.equal(read(returnLinks,token,"singapur",now+49*3600_000),null);
+  assert.equal(read(returnLinks,token,"singapur",now).folio,read(returnLinks,another,"singapur",now+60_000).folio);
+  const f=fixture({returnLinks});
+  const result=await f.setup.reserve({...attempt,returnProof:token},now);
+  assert.equal(result.status,201);
+  assert.equal(result.invited,false);
+  assert.equal((await f.setup.reserve({...attempt,folio:other,returnProof:token},now)).status,200);
+  assert.equal((await f.setup.reserve({...attempt,start:day+"T17:00:00.000Z",returnProof:token},now)).status,410);
+  assert.equal(f.inserts(),1);
+});
+test("gestor is unavailable outside Preview and checks key before querying prospects",async()=>{
+  const original=process.env;
+  let hit=0;
+  const handler=require("../api/enlaces-visita");
+  const resp={setHeader(){},status(code){this.code=code;return this},json(){hit++}};
+  const req={method:"POST",headers:{host:"kaliptra.qa",origin:"https://kaliptra.qa","content-type":"application/json"},body:{action:"list"}};
+  try {
+    process.env={VERCEL_ENV:"production"};
+    await handler(req,resp);
+    assert.equal(resp.code,404);
+    process.env={VERCEL_ENV:"preview",KALIPTRA_PREVIEW_INVITE_KEY:"a".repeat(64),KALIPTRA_PREVIEW_GESTOR_KEY:"b".repeat(40),KALIPTRA_SUPABASE_SECRET_KEY:"sb_secret_fake",KALIPTRA_SUPABASE_URL:"https://zhbhdudprfapxhvkiint.supabase.co"};
+    await handler(req,resp);
+    assert.equal(resp.code,401); assert.equal(hit,2);
+  } finally {process.env=original;}
 });

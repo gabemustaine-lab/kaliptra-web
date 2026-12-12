@@ -18,7 +18,7 @@
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     dialog.scrollTo({ top, behavior });
   };
-  const showOptions = ({ visit, whatsapp, visitPreview, inviteProof }) => {
+  const showOptions = ({ visit, whatsapp, visitPreview, inviteProof, reference }) => {
     const previewButton = document.getElementById("visit-preview-open");
     previewButton.hidden = !visitPreview;
     previewButton.dataset.inviteProof = inviteProof || "";
@@ -31,7 +31,7 @@
     }
     form.hidden = true;
     options.hidden = false;
-    show(visitPreview ? "Solicitud de prueba recibida. No se guardó como prospecto real." : "Gracias. Ya recibimos tu solicitud.");
+    show(visitPreview ? "Solicitud de prueba recibida."+(reference ? " Referencia: "+reference+"." : " No se guardó como prospecto real.") : "Gracias. Ya recibimos tu solicitud.");
   };
   const resetUI = (p) => {
     selection = p.id;

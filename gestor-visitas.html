@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Kaliptra · Gestión de visitas de prueba</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/gestor-visitas.js"></script>
+</head>
+<body>
+<main class="wrap catalog">
+<p class="eyebrow">Kaliptra · Administrador</p>
+<h1>Visitas de prueba</h1>
+<p>Busca la referencia del borrador de WhatsApp y copia un enlace que dura 48 horas. Aquí no se guardan nombres, teléfonos ni correos de prueba.</p>
+<form id="gestor-form" class="visit-panel" aria-label="Acceso al gestor">
+<div class="visit-fields">
+<label>Clave del gestor<input id="gestor-key" type="password" autocomplete="off" required minlength="32" maxlength="128"></label>
+</div>
+<button type="submit" class="primary" id="gestor-submit">Mostrar prospectos de prueba</button>
+</form>
+<p id="gestor-status" role="status" aria-live="polite"></p>
+<div id="gestor-result" hidden>
+<div class="visit-fields"><label>Buscar por referencia o propiedad<input type="search" id="gestor-filter"></label></div>
+<div id="gestor-prospects"></div>
+</div>
+</main></body>
+</html>
