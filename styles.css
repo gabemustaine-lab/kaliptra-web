@@ -21,3 +21,17 @@ dialog{padding:0;border:0;border-radius:6px;width:min(1050px,calc(100% - 32px));
 .photo-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .photo-track::-webkit-scrollbar{display:none}
 .photo-track img{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+
+.share-property{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.share-property button{padding:8px 0;border:0;background:none;color:var(--green);text-decoration:underline}
+.share-property span{font-size:13px;color:var(--muted)}
+.contact-options{display:flex;flex-wrap:wrap;gap:8px}
+.contact-unavailable{display:inline-grid;gap:4px;padding:10px;border:1px solid var(--border);border-radius:3px;color:var(--muted)}
+.contact-options [hidden]{display:none}
+.visit-panel { margin-top: 1rem; border: 1px solid #ddd7cb; border-radius: 1rem; padding: 1rem; }
+.visit-panel h3 { margin: 0 0 .4rem; }
+.visit-panel p { margin: .4rem 0 .8rem; }
+.visit-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-bottom: .75rem; }
+.visit-fields label { display: grid; gap: .35rem; }
+.visit-fields input, .visit-fields select { font: inherit; width: 100%; padding: .55rem; border: 1px solid #b8afa0; border-radius: .4rem; }
+#visit-preview-open[hidden], #visit-preview-panel[hidden] { display: none; }

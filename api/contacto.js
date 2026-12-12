@@ -1,5 +1,7 @@
 "use strict";
 const { properties } = require("../catalogo.js");
+const {config}=require("../lib/visit-live");
+const {issue}=require("../lib/visit-proof");
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const clean = (v) => typeof v === "string" ? v.trim() : "";
@@ -19,6 +21,20 @@ const parse = (body) => {
   return { id, nombre, telefono, correo, propiedad_id: propiedad.id, propiedad_nombre: propiedad.name };
 };
 
+function nextActions(propertyName) {
+  let visit = null;
+  try {
+    const url = new URL(process.env.KALIPTRA_VISIT_BOOKING_URL);
+    const google = url.hostname === "calendar.app.google" && url.pathname.length > 1;
+    const full = url.hostname === "calendar.google.com" && /^\/calendar\/(?:u\/\d+\/)?appointments\/schedules\/[^/]+/.test(url.pathname);
+    if (url.protocol === "https:" && !url.username && !url.password && !url.port && (google || full)) visit = url.href;
+  } catch { /* No booking page configured. */ }
+  const number = (process.env.KALIPTRA_WHATSAPP_NUMBER || "524425854006").trim();
+  const message = `Hola, soy prospecto de Kaliptra. Me interesa ${propertyName} y tengo unas dudas.`;
+  const whatsapp = /^[1-9]\d{7,14}$/.test(number) ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : null;
+  return { visit, whatsapp };
+}
+
 module.exports = async function contacto(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -37,6 +53,8 @@ module.exports = async function contacto(req, res) {
   const row = parse(body);
   if (!row) return res.status(400).json({ ok: false });
 
+  if (process.env.VERCEL_ENV !== "production") return res.status(503).json({ok:false});
+
   const url = process.env.KALIPTRA_SUPABASE_URL;
   const key = process.env.KALIPTRA_SUPABASE_SECRET_KEY;
   if (!url || !key?.startsWith("sb_secret_")) return res.status(503).json({ ok: false });
@@ -50,11 +68,22 @@ module.exports = async function contacto(req, res) {
       body: JSON.stringify(row),
       signal: AbortSignal.timeout(7500),
     });
-    if (!response.ok) {
-      const error = response.status === 409 ? await response.json().catch(() => ({})) : {};
-      if (error.code !== "23505") return res.status(502).json({ ok: false });
+    if (!response.ok) return res.status(502).json({ok:false});
+    const settings=config();
+    const token=settings && issue(settings.linkKey,row);
+    const actions=nextActions(row.propiedad_nombre);
+    if(token){
+      const link=new URL("https://kaliptra-web.vercel.app/");
+      link.searchParams.set("propiedad",row.propiedad_id);
+      link.hash="agenda="+token;
+      if(actions.whatsapp){
+        const whatsapp=new URL(actions.whatsapp);
+        whatsapp.searchParams.set("text",whatsapp.searchParams.get("text")+"\n\nMi enlace para agendar esta visita: "+link.href);
+        actions.whatsapp=whatsapp.href;
+      }
+      return res.status(201).json({ok:true,actions:{...actions,visit:null,visitLive:true,visitProof:token}});
     }
-    return res.status(201).json({ ok: true });
+    return res.status(201).json({ok:true,actions});
   } catch {
     return res.status(502).json({ ok: false });
   }

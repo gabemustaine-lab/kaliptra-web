@@ -13,6 +13,14 @@ const element = (tag, className, content) => {
   return el;
 };
 const photoTrack = byId("photo-track");
+const propertyButton = new Map();
+const setPropertyURL = (id) => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const url = new URL(location.href);
+  if (id) url.searchParams.set("propiedad", id);
+  else url.searchParams.delete("propiedad");
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+};
 let shown, current = 0, opener, trackWidth = 0;
 function display() {
   const { query, operation, location, budget } = Object.fromEntries(new FormData(form));
@@ -23,6 +31,7 @@ function display() {
       (!operation || operation === "venta") && (!location || location === "intercity") &&
       (!budget || (p.price !== null && p.price <= Number(budget)));
   });
+  propertyButton.clear();
   grid.replaceChildren(...hits.map(p => {
     const card = element("article", "card");
     const cover = element("div", "cover");
@@ -35,6 +44,7 @@ function display() {
     const button = element("button", "card-open", p.name); button.type = "button";
     button.setAttribute("aria-label", `Abrir ficha de ${p.name}`);
     button.setAttribute("aria-haspopup", "dialog");
+    propertyButton.set(p.id, button);
     button.addEventListener("click", () => open(p, button));
     heading.append(button);
     body.append(element("p","location",place),heading,element("p","price",money(p.price)),facts);
@@ -72,6 +82,8 @@ new ResizeObserver(() => {
 }).observe(photoTrack);
 function open(p, button) {
   shown = p; opener = button;
+  setPropertyURL(p.id);
+  byId("share-status").textContent = "";
   byId("detail-title").textContent = p.name; byId("detail-location").textContent = place;
   byId("detail-price").textContent = money(p.price); byId("description").textContent = p.note;
   byId("facts").replaceChildren(...[["Tipo",p.type],["Superficie",`${p.area} m² de referencia`],["Recámaras",p.beds],["Baños",baths(p.baths)]].map(([key,value]) => {
@@ -105,7 +117,21 @@ byId("reset").addEventListener("click",() => {form.reset();display();});
 byId("prev").addEventListener("click",() => setPhoto(current-1));
 byId("next").addEventListener("click",() => setPhoto(current+1));
 byId("close").addEventListener("click",() => detail.close());
-detail.addEventListener("close", () => opener?.focus());
+detail.addEventListener("close", () => {
+  setPropertyURL(null);
+  opener?.focus();
+});
+byId("share-property").addEventListener("click", async () => {
+  const id = shown.id;
+  try {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set("propiedad", id);
+    await navigator.clipboard.writeText(url.href);
+    if (detail.open && shown.id === id) byId("share-status").textContent = "Enlace copiado.";
+  } catch {
+    if (detail.open && shown.id === id) byId("share-status").textContent = "Copia el enlace de la barra de direcciones.";
+  }
+});
 detail.addEventListener("keydown",(ev) => {
   if (ev.target.closest("#property-contact")) return;
   if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
@@ -113,3 +139,7 @@ detail.addEventListener("keydown",(ev) => {
   }
 });
 display();
+const linkedProperty = properties.find(p => p.id === new URL(location.href).searchParams.get("propiedad"));
+if (linkedProperty) {
+  document.addEventListener("DOMContentLoaded", () => open(linkedProperty, propertyButton.get(linkedProperty.id)), { once: true });
+}
