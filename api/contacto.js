@@ -1,6 +1,7 @@
 "use strict";
 const { properties } = require("../catalogo.js");
 const { config } = require("../lib/visit-preview");
+const { inviteConfig, issueInvite } = require("../lib/preview-invite");
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const clean = (v) => typeof v === "string" ? v.trim() : "";
@@ -54,8 +55,9 @@ module.exports = async function contacto(req, res) {
 
   if (config()) {
     // Preview uses fictitious submissions. Never pollute the live prospect list.
+    const inviteProof = issueInvite(inviteConfig(),row.correo,row.propiedad_id);
     return res.status(201).json({ ok: true, preview: true,
-      actions: { ...nextActions(row.propiedad_nombre), visit: null, visitPreview: true } });
+      actions: { ...nextActions(row.propiedad_nombre), visit: null, visitPreview: true, inviteProof } });
   }
 
   if (process.env.VERCEL_ENV === "preview") return res.status(503).json({ ok:false });

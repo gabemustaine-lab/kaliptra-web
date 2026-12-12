@@ -42,6 +42,9 @@
     form.hidden=!form.hidden;
     open.setAttribute("aria-expanded",String(!form.hidden));
     if (form.hidden) return;
+    get("notice").textContent = open.dataset.inviteProof
+      ? "Prueba privada. Al confirmar, Google Calendar enviará una invitación a tu correo. La visita dura 40 min (hora de Querétaro)."
+      : "Prueba privada. La visita dura 40 min (hora de Querétaro). No se enviarán correos ni mensajes.";
     scrollToForm(); day.focus({preventScroll:true});
     if(day.min) return;
     const at=version;
@@ -63,7 +66,7 @@
     if(loading||!property||!hour.value||!form.reportValidity()) return;
     const at=version;
     requestId ||= crypto.randomUUID();
-    const dataToSend=pendingVisit||{day:day.value,start:hour.value,propiedad_id:property,folio:requestId};
+    const dataToSend=pendingVisit||{day:day.value,start:hour.value,propiedad_id:property,folio:requestId,inviteProof:open.dataset.inviteProof||null};
     loading=true; ready(); day.disabled=true; hour.disabled=true;
     show("Confirmando con Google Calendar…");
     try {
@@ -75,9 +78,17 @@
         show("Estamos verificando la cita. Consulta el estado sin volver a reservar.");
         return;
       }
+      if(response.status===410){
+        show("La invitación de prueba ya se generó. Revisa tu correo y calendario.");
+        pendingVisit=null; clearHours(); day.value=""; return;
+      }
+      if(response.status===403){
+        show("Vuelve a abrir la ficha y registra otra vez el correo de prueba para renovar el acceso.");
+        pendingVisit=null; clearHours(); day.value=""; return;
+      }
       if(response.status===409) { day.disabled=false; await hours(); if(version===at+1 && day.value===dataToSend.day) show("Ese horario ya no está disponible. Elige otro."); return; }
       if(!response.ok||!data.ok||!data.start) throw new Error();
-      show("Visita de prueba confirmada: "+date.format(new Date(data.start))+", "+time.format(new Date(data.start))+".");
+      show("Visita de prueba confirmada: "+date.format(new Date(data.start))+", "+time.format(new Date(data.start))+(data.invited?" Revisa tu correo para aceptar la invitación.":""));
       pendingVisit=null; clearHours(); day.value="";
     } catch {
       if(at===version){

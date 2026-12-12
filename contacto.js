@@ -18,8 +18,10 @@
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     dialog.scrollTo({ top, behavior });
   };
-  const showOptions = ({ visit, whatsapp, visitPreview }) => {
-    document.getElementById("visit-preview-open").hidden = !visitPreview;
+  const showOptions = ({ visit, whatsapp, visitPreview, inviteProof }) => {
+    const previewButton = document.getElementById("visit-preview-open");
+    previewButton.hidden = !visitPreview;
+    previewButton.dataset.inviteProof = inviteProof || "";
     for (const [id, url] of [["visit", visit], ["whatsapp", whatsapp]]) {
       const link = document.getElementById(id + "-link");
       if (url) link.href = url;

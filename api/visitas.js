@@ -1,5 +1,6 @@
 "use strict";
 const {config, limits, makeService} = require("../lib/visit-preview");
+const {inviteConfig} = require("../lib/preview-invite");
 module.exports = async function visitas(req,res) {
   res.setHeader("Cache-Control","no-store");
   if (process.env.VERCEL_ENV !== "preview") return res.status(404).json({ok:false});
@@ -12,7 +13,7 @@ module.exports = async function visitas(req,res) {
   const now = Date.now();
   if (req.method === "GET" && !req.query?.dia) return res.status(200).json({ok:true,...limits(now)});
   try {
-    const service = makeService(settings);
+    const service = makeService({...settings,invite:inviteConfig()});
     if (req.method === "GET") {
       const slots = await service.availability(req.query.dia,now);
       return slots ? res.status(200).json({ok:true,slots}) : res.status(400).json({ok:false});
