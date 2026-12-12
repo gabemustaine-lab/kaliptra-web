@@ -22,3 +22,14 @@ La carpeta no contiene documentos internos ni claves.
 Cada ficha usa su propiedad del catálogo. La función de Vercel vuelve a resolver el nombre por ID desde el catálogo antes de insertar. El registro conserva el nombre de ese momento aunque se retire la ficha. No hay endpoint de lectura ni claves en el navegador.
 
 Para probar en Vercel, configurar solo en Preview `KALIPTRA_SUPABASE_URL` y `KALIPTRA_SUPABASE_SECRET_KEY` (clave secreta del proyecto **kaliptra-leads**, nunca en el repositorio); aplicar `supabase/permisos-contacto.sql` solo en ese proyecto. El sitio público no se actualiza en este paso. Antes de habilitar producción, revisar aviso de privacidad y límites antispam.
+
+## Enlaces por propiedad y siguientes pasos
+
+Cada ficha puede abrirse con `/?propiedad=<id>` (por ejemplo, `/?propiedad=singapur`). El botón «Copiar enlace de la propiedad» copia solo la ficha, sin parámetros de campaña ni datos del visitante.
+
+Solo tras guardar una solicitud, el formulario ofrece «Agendar visita» y «Resolver dudas por WhatsApp». La API devuelve enlaces si se configuran estas variables en Vercel:
+
+- `KALIPTRA_VISIT_BOOKING_URL`: enlace de la página de citas de Google Calendar (`calendar.app.google` o `calendar.google.com`).
+- `KALIPTRA_WHATSAPP_NUMBER`: número oficial de Kaliptra con prefijo de país, solo dígitos.
+
+Sin configuración, se muestra qué opción no está disponible; el registro sigue funcionando. WhatsApp se abre con un borrador que el visitante envía; esta fase no envía mensajes automáticamente ni crea citas por sí sola. No requiere una migración de Supabase.

@@ -19,6 +19,20 @@ const parse = (body) => {
   return { id, nombre, telefono, correo, propiedad_id: propiedad.id, propiedad_nombre: propiedad.name };
 };
 
+function nextActions(propertyName) {
+  let visit = null;
+  try {
+    const url = new URL(process.env.KALIPTRA_VISIT_BOOKING_URL);
+    const google = url.hostname === "calendar.app.google" && url.pathname.length > 1;
+    const full = url.hostname === "calendar.google.com" && /^\/calendar\/(?:u\/\d+\/)?appointments\/schedules\/[^/]+/.test(url.pathname);
+    if (url.protocol === "https:" && !url.username && !url.password && !url.port && (google || full)) visit = url.href;
+  } catch { /* No booking page configured. */ }
+  const number = (process.env.KALIPTRA_WHATSAPP_NUMBER || "").trim();
+  const message = `Hola, soy prospecto de Kaliptra. Me interesa ${propertyName} y tengo unas dudas.`;
+  const whatsapp = /^[1-9]\d{7,14}$/.test(number) ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : null;
+  return { visit, whatsapp };
+}
+
 module.exports = async function contacto(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -54,7 +68,7 @@ module.exports = async function contacto(req, res) {
       const error = response.status === 409 ? await response.json().catch(() => ({})) : {};
       if (error.code !== "23505") return res.status(502).json({ ok: false });
     }
-    return res.status(201).json({ ok: true });
+    return res.status(201).json({ ok: true, actions: nextActions(row.propiedad_nombre) });
   } catch {
     return res.status(502).json({ ok: false });
   }

@@ -35,6 +35,7 @@
 <button id="close" class="close" type="button" aria-label="Cerrar ficha" autofocus>×</button>
 <div class="gallery"><div class="photo"><div id="photo-track" class="photo-track" role="group" aria-label="Galería de fotos de la propiedad"></div><button id="prev" type="button" aria-label="Fotografía anterior">‹</button><button id="next" type="button" aria-label="Fotografía siguiente">›</button></div><div id="thumbs" class="thumbs" aria-label="Fotografías de la propiedad"></div><p id="photo-count" aria-live="polite"></p></div>
 <div class="details"><p class="eyebrow">En venta</p><h2 id="detail-title"></h2><p id="detail-location"></p><p id="detail-price"></p><p id="description"></p><h3>Ficha técnica</h3><dl id="facts"></dl>
+<div class="share-property"><button type="button" id="share-property">Copiar enlace de la propiedad</button><span id="share-status" role="status"></span></div>
 <details id="property-contact">
   <summary class="primary">Me interesa esta propiedad <span aria-hidden="true">↗</span></summary>
   <form id="contact-form" tabindex="-1">
@@ -52,8 +53,17 @@
       <p class="contact-note">Usaremos estos datos para responder a tu solicitud sobre esta propiedad.</p>
       <button id="contact-submit" class="primary" type="submit">Enviar solicitud</button>
     </fieldset>
-    <p id="contact-status" role="status" aria-live="polite" tabindex="-1"></p>
   </form>
+  <p id="contact-status" role="status" tabindex="-1"></p>
+  <section id="contact-options" aria-labelledby="next-step-title" hidden>
+    <h3 id="next-step-title">¿Cómo quieres continuar?</h3>
+    <div class="contact-options">
+      <a id="visit-link" class="primary" hidden>Agendar visita</a>
+      <span id="visit-unavailable" class="contact-unavailable" hidden>Agendar visita <small>No disponible por ahora</small></span>
+      <a id="whatsapp-link" class="primary" hidden>Resolver dudas por WhatsApp</a>
+      <span id="whatsapp-unavailable" class="contact-unavailable" hidden>Resolver dudas por WhatsApp <small>No disponible por ahora</small></span>
+    </div>
+  </section>
 </details></div>
 </div></dialog>
 <noscript>Activa JavaScript para consultar las fichas y sus galerías.</noscript>
