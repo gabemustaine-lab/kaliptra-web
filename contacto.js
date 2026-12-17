@@ -18,13 +18,16 @@
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     dialog.scrollTo({ top, behavior });
   };
-  const showOptions = ({ visit, whatsapp }) => {
+  const showOptions = ({ visit, whatsapp, visitLive, visitProof }) => {
+    const previewButton = document.getElementById("visit-preview-open");
+    previewButton.hidden = !visitLive;
+    previewButton.dataset.visitProof = visitProof || "";
     for (const [id, url] of [["visit", visit], ["whatsapp", whatsapp]]) {
       const link = document.getElementById(id + "-link");
       if (url) link.href = url;
       else link.removeAttribute("href");
       link.hidden = !url;
-      document.getElementById(id + "-unavailable").hidden = Boolean(url);
+      document.getElementById(id + "-unavailable").hidden = Boolean(url || (id === "visit" && visitLive));
     }
     form.hidden = true;
     options.hidden = false;

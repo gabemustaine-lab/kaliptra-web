@@ -6,7 +6,7 @@
 <title>Kaliptra | Casas para vivir mejor</title>
 <meta name="description" content="Explora casas y departamentos en venta en InterCity Urban Corredor, El Marqués, Querétaro.">
 <link rel="stylesheet" href="styles.css">
-<script defer src="catalogo.js"></script><script defer src="app.js"></script><script defer src="contacto.js"></script>
+<script defer src="catalogo.js"></script><script defer src="app.js"></script><script defer src="contacto.js"></script><script defer src="visitas.js"></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#propiedades">Ir al catálogo</a>
@@ -30,7 +30,7 @@
 </form>
 <div class="results"><p id="count" aria-live="polite"></p><button id="reset" type="button">Limpiar filtros</button></div><div id="grid" class="grid"></div><p id="empty" hidden>No encontramos propiedades con esos filtros.</p>
 </section></main>
-<footer><div class="wrap foot"><a class="brand" href="#inicio" aria-label="Kaliptra, volver al inicio"><span class="brand-icon" aria-hidden="true">K</span><span>KALIPTRA<small>ESPACIOS EN MOVIMIENTO</small></span></a><div><p>Las fotografías muestran los modelos. Las medidas son de referencia. La imagen de portada es ilustrativa.</p><p>Contacto: <a href="tel:+524425854006">442 585 4006</a> · <a href="tel:+525523258817">552 325 8817</a> · <a href="tel:+524427477772">442 747 7772</a></p></div></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#inicio" aria-label="Kaliptra, volver al inicio"><span class="brand-icon" aria-hidden="true">K</span><span>KALIPTRA<small>ESPACIOS EN MOVIMIENTO</small></span></a><div><p>Las fotografías muestran los modelos. Las medidas son de referencia. La imagen de portada es ilustrativa.</p><p>Contacto: <a href="tel:+524425854006">442 585 4006</a> · <a href="tel:+525523258817">552 325 8817</a> · <a href="tel:+524427477772">442 747 7772</a></p><p><a href="/api/privacidad">Aviso de privacidad</a></p></div></div></footer>
 <dialog id="detail" aria-labelledby="detail-title"><div class="modal">
 <button id="close" class="close" type="button" aria-label="Cerrar ficha" autofocus>×</button>
 <div class="gallery"><div class="photo"><div id="photo-track" class="photo-track" role="group" aria-label="Galería de fotos de la propiedad"></div><button id="prev" type="button" aria-label="Fotografía anterior">‹</button><button id="next" type="button" aria-label="Fotografía siguiente">›</button></div><div id="thumbs" class="thumbs" aria-label="Fotografías de la propiedad"></div><p id="photo-count" aria-live="polite"></p></div>
@@ -50,7 +50,7 @@
       <label for="contact-email">Correo</label>
       <input id="contact-email" name="correo" type="email" autocomplete="email" required maxlength="254">
       <div hidden><label for="contact-website">Sitio web</label><input id="contact-website" name="website" autocomplete="off" tabindex="-1"></div>
-      <p class="contact-note">Usaremos estos datos para responder a tu solicitud sobre esta propiedad.</p>
+      <p class="contact-note">Usaremos estos datos para responder a tu solicitud y, si agendas, enviarte la invitación. Consulta el <a href="/api/privacidad">aviso de privacidad</a>.</p>
       <button id="contact-submit" class="primary" type="submit">Enviar solicitud</button>
     </fieldset>
   </form>
@@ -59,10 +59,21 @@
     <h3 id="next-step-title">¿Cómo quieres continuar?</h3>
     <div class="contact-options">
       <a id="visit-link" class="primary" hidden>Agendar visita</a>
+      <button id="visit-preview-open" class="primary" type="button" aria-controls="visit-preview-panel" aria-expanded="false" hidden>Agendar visita</button>
       <span id="visit-unavailable" class="contact-unavailable" hidden>Agendar visita <small>No disponible por ahora</small></span>
       <a id="whatsapp-link" class="primary" hidden>Resolver dudas por WhatsApp</a>
       <span id="whatsapp-unavailable" class="contact-unavailable" hidden>Resolver dudas por WhatsApp <small>No disponible por ahora</small></span>
     </div>
+    <form id="visit-preview-panel" class="visit-panel" hidden>
+      <h3>Elige el día y la hora</h3>
+      <p id="visit-preview-notice">La visita dura 40 minutos, hora de Querétaro. Al confirmar, Google Calendar enviará una invitación al correo que registraste.</p>
+      <div class="visit-fields">
+        <label>Día<input type="date" id="visit-preview-day" required></label>
+        <label>Hora<select id="visit-preview-hour" required disabled></select></label>
+      </div>
+      <button id="visit-preview-submit" type="submit" class="primary" disabled>Confirmar visita</button>
+      <p id="visit-preview-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </details></div>
 </div></dialog>

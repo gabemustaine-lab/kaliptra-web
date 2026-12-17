@@ -1,10 +1,12 @@
 # Kaliptra Web
 
-Versión estática independiente preparada a partir del borrador de Canva. El borrador de Canva y el sitio público no se modifican. Este repositorio contiene la versión estática de Kaliptra. Los cambios en GitHub no se publican automáticamente en Vercel desde main, y no modifican el sitio de Canva.
+## Producción
 
-## Vista previa
+La única rama de producción es `main`. Vercel publica automáticamente los cambios en [Kaliptra](https://kaliptra-web.vercel.app/). Antes de modificarla, anota el commit y el despliegue activo en [Vercel](https://vercel.com/balam8/kaliptra-web/deployments).
 
-Descomprime y abre `index.html` en Chrome, Edge o Firefox. También funciona con un servidor estático, por ejemplo `python -m http.server 8080` en esta carpeta. No requiere instalación, compilación, variables de entorno ni servidor de aplicación.
+Aplica un ajuste por vez. Confirma que el dominio sirve el commit esperado y revisa el catálogo, los filtros, la galería y la apertura del formulario en móvil y escritorio. Evita enviar solicitudes o crear citas reales durante estas comprobaciones.
+
+Si una actualización rompe el sitio, restaura el último despliegue funcional disponible en Vercel y corrige o revierte el cambio en Git antes de volver a publicar. Restaurar el sitio no revierte los datos de Supabase ni los eventos de Google Calendar.
 
 ## Cambios de contenido
 
@@ -21,15 +23,14 @@ La carpeta no contiene documentos internos ni claves.
 
 Cada ficha usa su propiedad del catálogo. La función de Vercel vuelve a resolver el nombre por ID desde el catálogo antes de insertar. El registro conserva el nombre de ese momento aunque se retire la ficha. No hay endpoint de lectura ni claves en el navegador.
 
-Para probar en Vercel, configurar solo en Preview `KALIPTRA_SUPABASE_URL` y `KALIPTRA_SUPABASE_SECRET_KEY` (clave secreta del proyecto **kaliptra-leads**, nunca en el repositorio); aplicar `supabase/permisos-contacto.sql` solo en ese proyecto. El sitio público no se actualiza en este paso. Antes de habilitar producción, revisar aviso de privacidad y límites antispam.
+## Enlaces y visitas
 
-## Enlaces por propiedad y siguientes pasos
+Cada ficha se abre con `/?propiedad=<id>`, por ejemplo [Casa Singapur](https://kaliptra-web.vercel.app/?propiedad=singapur). El formulario envía los datos a `api/contacto.js`. Tras guardar la solicitud, el visitante puede elegir entre agendar una visita y resolver dudas por WhatsApp.
 
-Cada ficha puede abrirse con `/?propiedad=<id>` (por ejemplo, `/?propiedad=singapur`). El botón «Copiar enlace de la propiedad» copia solo la ficha, sin parámetros de campaña ni datos del visitante.
+La agenda usa `visitas.js`, `api/visitas.js`, `api/enlace-visita.js` y `lib/visit-*.js`. Las credenciales de Supabase y Google Calendar se gestionan en Vercel. Mantén los secretos fuera del repositorio.
 
-Solo tras guardar una solicitud, el formulario ofrece «Agendar visita» y «Resolver dudas por WhatsApp». La API devuelve enlaces si se configuran estas variables en Vercel:
+Pruebas con servicios simulados desde la raíz del proyecto
 
-- `KALIPTRA_VISIT_BOOKING_URL`: enlace de la página de citas de Google Calendar (`calendar.app.google` o `calendar.google.com`).
-- `KALIPTRA_WHATSAPP_NUMBER`: número oficial de Kaliptra con prefijo de país, solo dígitos.
-
-Sin configuración, se muestra qué opción no está disponible; el registro sigue funcionando. WhatsApp se abre con un borrador que el visitante envía; esta fase no envía mensajes automáticamente ni crea citas por sí sola. No requiere una migración de Supabase.
+```sh
+node --test tests/visit-calendar.test.cjs tests/visit-slots.test.cjs tests/visitas-produccion.cjs
+```
