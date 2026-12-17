@@ -12,7 +12,7 @@
 <a class="skip" href="#propiedades">Ir al catálogo</a>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#inicio" aria-label="Kaliptra, ir al inicio"><span class="brand-icon" aria-hidden="true">K</span><span>KALIPTRA<small>ESPACIOS EN MOVIMIENTO</small></span></a>
-<nav aria-label="Navegación principal"><a href="#propiedades" data-mode="">Propiedades</a><a href="#propiedades" data-mode="venta">Casas en venta</a><a href="#propiedades" data-mode="renta">Casas en renta</a></nav>
+<nav aria-label="Navegación principal"><a href="#propiedades" data-mode="">Propiedades</a><a href="#propiedades" data-mode="venta">Casas en venta</a></nav>
 <span class="nav-note">Tu próximo hogar empieza aquí</span>
 </div></header>
 <main>
@@ -24,9 +24,9 @@
 <p class="eyebrow">Nuestro catálogo</p><div class="section-head"><h2 id="catalog-title">Propiedades destacadas</h2><p>Encuentra el espacio que se adapta a ti.</p></div>
 <form class="filters" id="filters" role="search">
 <label>Buscar propiedad<input id="search" name="query" type="search" placeholder="Nombre, zona o característica"></label>
-<label>Operación<select id="operation" name="operation"><option value="">Venta y renta</option><option value="venta">En venta</option><option value="renta">En renta</option></select></label>
+<select hidden id="operation" name="operation" aria-label="Operación"><option value="">Todas</option><option value="venta">En venta</option></select>
 <label>Ubicación<select name="location"><option value="">Todas las ubicaciones</option><option value="intercity">InterCity · El Marqués</option></select></label>
-<label>Precio máximo<select name="budget"><option value="">Sin límite</option><option value="20000">Hasta $20,000</option><option value="35000">Hasta $35,000</option><option value="3000000">Hasta $3,000,000</option><option value="6000000">Hasta $6,000,000</option></select></label>
+<label>Precio máximo<select name="budget"><option value="">Sin límite</option><option value="3000000">Hasta $3,000,000</option><option value="6000000">Hasta $6,000,000</option></select></label>
 </form>
 <div class="results"><p id="count" aria-live="polite"></p><button id="reset" type="button">Limpiar filtros</button></div><div id="grid" class="grid"></div><p id="empty" hidden>No encontramos propiedades con esos filtros.</p>
 </section></main>
